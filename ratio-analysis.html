@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Intro to Ratio Analysis - Interactive Learning Lab</title>
+    <link rel="stylesheet" href="ratio-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📊 Ratio Analysis Learning Lab</h1>
+                <p class="subtitle">Build fundamental understanding of financial ratios step by step</p>
+                <div class="progress-section">
+                    <div class="learning-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="main-progress"></div>
+                        </div>
+                        <span class="progress-text">Module Progress: <span id="progress-percent">0</span>%</span>
+                    </div>
+                    <div class="user-stats">
+                        <div class="stat">
+                            <span class="stat-value" id="completed-modules">0</span>
+                            <span class="stat-label">Modules Completed</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="mastered-ratios">0</span>
+                            <span class="stat-label">Ratios Mastered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-container">
+                <button class="nav-btn active" data-section="welcome">🏠 Welcome</button>
+                <button class="nav-btn" data-section="data-input">📝 Data Input</button>
+                <button class="nav-btn" data-section="learn">🎓 Learn Ratios</button>
+                <button class="nav-btn" data-section="analyze">📊 Analyze & Compare</button>
+                <button class="nav-btn" data-section="practice">💪 Practice</button>
+                <button class="nav-btn" data-section="reports">📋 Reports</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Welcome Section -->
+            <section id="welcome" class="section active">
+                <div class="welcome-content">
+                    <div class="intro-card">
+                        <h2>Welcome to Financial Ratio Analysis! 🎯</h2>
+                        <p>This interactive lab will help you understand and master financial ratios step by step. Whether you're new to accounting or want to strengthen your analysis skills, we'll guide you through everything!</p>
+                        
+                        <div class="learning-path">
+                            <h3>Your Learning Journey</h3>
+                            <div class="path-steps">
+                                <div class="step">
+                                    <div class="step-number">1</div>
+                                    <h4>Enter Financial Data</h4>
+                                    <p>Start with simple, educational examples or create your own company</p>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <h4>Learn Core Concepts</h4>
+                                    <p>Understand what each ratio means and why it matters</p>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <h4>Practice Calculations</h4>
+                                    <p>Work through guided examples with immediate feedback</p>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">4</div>
+                                    <h4>Analyze & Compare</h4>
+                                    <p>See how companies stack up and what it means for business decisions</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-start">
+                            <h3>Ready to Start?</h3>
+                            <div class="start-options">
+                                <button class="option-btn demo-btn" onclick="ratioApp.loadDemoData()">
+                                    <span class="btn-icon">🚀</span>
+                                    <span class="btn-text">Start with Demo Data</span>
+                                    <span class="btn-desc">Try with pre-loaded examples</span>
+                                </button>
+                                <button class="option-btn create-btn" onclick="ratioApp.switchSection('data-input')">
+                                    <span class="btn-icon">✏️</span>
+                                    <span class="btn-text">Create Your Own Company</span>
+                                    <span class="btn-desc">Enter your own financial data</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Input Section -->
+            <section id="data-input" class="section">
+                <div class="section-header">
+                    <h2>📝 Financial Data Input</h2>
+                    <p>Let's build your company's financial statements step by step</p>
+                </div>
+
+                <div class="data-input-container">
+                    <!-- Company Info -->
+                    <div class="input-card">
+                        <h3>Company Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="company-name">Company Name</label>
+                                <input type="text" id="company-name" placeholder="e.g., ABC Retail Store">
+                                <div class="input-help">What should we call your company?</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="company-industry">Industry Type</label>
+                                <select id="company-industry">
+                                    <option value="retail">Retail (Clothing, Grocery)</option>
+                                    <option value="manufacturing">Manufacturing (Furniture, Food)</option>
+                                    <option value="service">Service (Consulting, Restaurant)</option>
+                                    <option value="technology">Technology (Software)</option>
+                                </select>
+                                <div class="input-help">This helps us provide relevant benchmarks</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Balance Sheet -->
+                    <div class="input-card">
+                        <h3>Balance Sheet Items</h3>
+                        <div class="balance-equation">
+                            <span class="equation-part assets">Assets</span>
+                            <span class="equation-symbol">=</span>
+                            <span class="equation-part liabilities">Liabilities</span>
+                            <span class="equation-symbol">+</span>
+                            <span class="equation-part equity">Equity</span>
+                        </div>
+                        
+                        <div class="balance-sheet-form">
+                            <div class="bs-column">
+                                <h4>Assets</h4>
+                                <div class="form-group">
+                                    <label for="cash">Cash <span class="tooltip" data-tooltip="Money in bank accounts">❓</span></label>
+                                    <input type="number" id="cash" min="0" step="1000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="accounts-receivable">Accounts Receivable <span class="tooltip" data-tooltip="Money customers owe you">❓</span></label>
+                                    <input type="number" id="accounts-receivable" min="0" step="1000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="inventory">Inventory <span class="tooltip" data-tooltip="Products waiting to be sold">❓</span></label>
+                                    <input type="number" id="inventory" min="0" step="1000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ppe">Property, Plant & Equipment <span class="tooltip" data-tooltip="Buildings, equipment, vehicles">❓</span></label>
+                                    <input type="number" id="ppe" min="0" step="1000">
+                                </div>
+                            </div>
+                            
+                            <div class="bs-column">
+                                <h4>Liabilities & Equity</h4>
+                                <div class="form-group">
+                                    <label for="accounts-payable">Accounts Payable <span class="tooltip" data-tooltip="Money you owe suppliers">❓</span></label>
+                                    <input type="number" id="accounts-payable" min="0" step="1000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="short-term-debt">Short-term Debt <span class="tooltip" data-tooltip="Loans due within 1 year">❓</span></label>
+                                    <input type="number" id="short-term-debt" min="0" step="1000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="long-term-debt">Long-term Debt <span class="tooltip" data-tooltip="Loans due after 1 year">❓</span></label>
+                                    <input type="number" id="long-term-debt" min="0" step="1000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="equity">Total Equity <span class="tooltip" data-tooltip="Owners' stake in the company">❓</span></label>
+                                    <input type="number" id="equity" min="0" step="1000">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="balance-check" id="balance-check">
+                            <div class="check-equation">
+                                <span class="check-value" id="total-assets">$0</span>
+                                <span class="check-symbol">=</span>
+                                <span class="check-value" id="total-liab-equity">$0</span>
+                                <div class="check-status" id="balance-status">Enter values to check balance</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Income Statement -->
+                    <div class="input-card">
+                        <h3>Income Statement Items</h3>
+                        <div class="income-statement-form">
+                            <div class="form-group">
+                                <label for="revenue">Total Revenue/Sales <span class="tooltip" data-tooltip="Total money earned from customers">❓</span></label>
+                                <input type="number" id="revenue" min="0" step="1000">
+                            </div>
+                            <div class="form-group">
+                                <label for="cogs">Cost of Goods Sold <span class="tooltip" data-tooltip="Direct cost to make/buy products sold">❓</span></label>
+                                <input type="number" id="cogs" min="0" step="1000">
+                            </div>
+                            <div class="form-group">
+                                <label for="operating-expenses">Operating Expenses <span class="tooltip" data-tooltip="Rent, salaries, utilities, marketing">❓</span></label>
+                                <input type="number" id="operating-expenses" min="0" step="1000">
+                            </div>
+                            <div class="form-group">
+                                <label for="interest-expense">Interest Expense <span class="tooltip" data-tooltip="Cost of borrowing money">❓</span></label>
+                                <input type="number" id="interest-expense" min="0" step="1000">
+                            </div>
+                        </div>
+                        
+                        <div class="income-summary" id="income-summary">
+                            <div class="summary-line">
+                                <span>Gross Profit:</span>
+                                <span id="gross-profit">$0</span>
+                            </div>
+                            <div class="summary-line">
+                                <span>Operating Income:</span>
+                                <span id="operating-income">$0</span>
+                            </div>
+                            <div class="summary-line">
+                                <span>Net Income:</span>
+                                <span id="net-income">$0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="data-actions">
+                        <button id="save-data-btn" class="primary-btn">Save Financial Data</button>
+                        <button id="load-example-btn" class="secondary-btn">Load Example Data</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Learn Section -->
+            <section id="learn" class="section">
+                <div class="section-header">
+                    <h2>🎓 Learn Financial Ratios</h2>
+                    <p>Master ratios step by step, from basic concepts to advanced analysis</p>
+                </div>
+
+                <div class="learning-modules">
+                    <div class="module-selector">
+                        <button class="module-btn active" data-module="module1">
+                            <div class="module-icon">🔍</div>
+                            <div class="module-info">
+                                <h3>Module 1: Essential Ratios</h3>
+                                <p>Can the company pay its bills? How profitable is it?</p>
+                            </div>
+                        </button>
+                        <button class="module-btn" data-module="module2">
+                            <div class="module-icon">⚡</div>
+                            <div class="module-info">
+                                <h3>Module 2: Efficiency Ratios</h3>
+                                <p>How well does the company use its assets?</p>
+                            </div>
+                        </button>
+                        <button class="module-btn" data-module="module3">
+                            <div class="module-icon">🎯</div>
+                            <div class="module-info">
+                                <h3>Module 3: Investment Analysis</h3>
+                                <p>Is this a good investment opportunity?</p>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="module-content" id="module-content">
+                        <!-- Module content will be loaded dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analyze Section -->
+            <section id="analyze" class="section">
+                <div class="section-header">
+                    <h2>📊 Analyze & Compare</h2>
+                    <p>See your ratios in action with charts and industry comparisons</p>
+                </div>
+
+                <div class="analysis-container">
+                    <div class="ratio-dashboard">
+                        <div class="ratio-cards" id="ratio-cards">
+                            <!-- Ratio cards will be generated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="visualization-section">
+                        <div class="chart-container">
+                            <canvas id="ratio-chart"></canvas>
+                        </div>
+                        <div class="chart-controls">
+                            <button class="chart-btn active" data-chart="comparison">Industry Comparison</button>
+                            <button class="chart-btn" data-chart="trends">Trends Over Time</button>
+                            <button class="chart-btn" data-chart="breakdown">Ratio Breakdown</button>
+                        </div>
+                    </div>
+
+                    <div class="insights-panel">
+                        <h3>💡 Key Insights</h3>
+                        <div id="insights-content">
+                            <p>Calculate ratios to see insights here!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Section -->
+            <section id="practice" class="section">
+                <div class="section-header">
+                    <h2>💪 Practice Exercises</h2>
+                    <p>Test your understanding with interactive problems</p>
+                </div>
+
+                <div class="practice-container">
+                    <div class="difficulty-selector">
+                        <button class="difficulty-btn active" data-level="beginner">
+                            <span class="level-icon">🌱</span>
+                            <span class="level-name">Beginner</span>
+                            <span class="level-desc">Calculator provided, focus on interpretation</span>
+                        </button>
+                        <button class="difficulty-btn" data-level="intermediate">
+                            <span class="level-icon">🌿</span>
+                            <span class="level-name">Intermediate</span>
+                            <span class="level-desc">Guided calculation with prompts</span>
+                        </button>
+                        <button class="difficulty-btn" data-level="advanced">
+                            <span class="level-icon">🌳</span>
+                            <span class="level-name">Advanced</span>
+                            <span class="level-desc">Independent calculation and analysis</span>
+                        </button>
+                    </div>
+
+                    <div class="practice-content" id="practice-content">
+                        <!-- Practice problems will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section">
+                <div class="section-header">
+                    <h2>📋 Reports & Documentation</h2>
+                    <p>Generate study materials and track your progress</p>
+                </div>
+
+                <div class="reports-container">
+                    <div class="report-options">
+                        <div class="report-card">
+                            <h3>📊 Analysis Summary</h3>
+                            <p>Complete ratio analysis with interpretations</p>
+                            <button class="report-btn" onclick="ratioApp.generateAnalysisSummary()">Generate Report</button>
+                        </div>
+                        
+                        <div class="report-card">
+                            <h3>📚 Study Guide</h3>
+                            <p>Formula reference with key concepts</p>
+                            <button class="report-btn" onclick="ratioApp.generateStudyGuide()">Create Study Guide</button>
+                        </div>
+                        
+                        <div class="report-card">
+                            <h3>🏆 Progress Certificate</h3>
+                            <p>Show off your completed modules</p>
+                            <button class="report-btn" onclick="ratioApp.generateCertificate()">Get Certificate</button>
+                        </div>
+                    </div>
+
+                    <div class="report-preview" id="report-preview">
+                        <!-- Generated reports will appear here -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="tutorial-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-header">
+                <h3 id="tutorial-title">Tutorial</h3>
+            </div>
+            <div class="modal-body" id="tutorial-content">
+                <!-- Tutorial content -->
+            </div>
+            <div class="modal-footer">
+                <button id="tutorial-prev-btn" class="secondary-btn">Previous</button>
+                <button id="tutorial-next-btn" class="primary-btn">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="calculator-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-header">
+                <h3 id="calc-title">Ratio Calculator</h3>
+            </div>
+            <div class="modal-body" id="calc-content">
+                <!-- Calculator content -->
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="feedback-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-header">
+                <h3 id="feedback-title">Feedback</h3>
+            </div>
+            <div class="modal-body" id="feedback-content">
+                <!-- Feedback content -->
+            </div>
+            <div class="modal-footer">
+                <button id="feedback-continue-btn" class="primary-btn">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Help Button -->
+    <div class="help-fab" id="help-fab">
+        <span>💡</span>
+    </div>
+
+    <script src="ratio-script.js"></script>
+</body>
+</html>
